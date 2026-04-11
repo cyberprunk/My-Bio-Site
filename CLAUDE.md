@@ -46,6 +46,11 @@
 - **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
 - **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
 
+## GitHub Push Rules
+- **Never push to GitHub before showing a localhost preview first.** No exceptions.
+- After every change: screenshot the affected section(s) on `http://localhost:3000`, show the user, and wait for explicit approval before running `git push`.
+- If the user says "looks good", "push it", "go ahead", or similar — then push. Otherwise, fix and re-preview.
+
 ## Hard Rules
 - Do not add sections, features, or content not in the reference
 - Do not "improve" a reference design — match it
