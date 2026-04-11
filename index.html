@@ -236,6 +236,77 @@
     .orb {
       position:absolute; border-radius:50%; pointer-events:none; filter:blur(80px);
     }
+
+    /* ════════════════════════════════
+       MOBILE RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 767px) {
+
+      /* All bento grids → single column */
+      .bento { grid-template-columns: 1fr !important; gap: 10px !important; }
+
+      /* Hero */
+      .hero-text-card  { padding: 2rem 1.5rem !important; }
+      .hero-profile-card { width: 100% !important; }
+      .hero-section { padding-top: 6rem !important; padding-bottom: 2.5rem !important; }
+
+      /* Card padding reduction */
+      .card { border-radius: 16px !important; }
+
+      /* Section padding */
+      section { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+
+      /* Reduce all card padding on mobile */
+      .card, .tcard, .clink, .product-card { border-radius: 16px !important; }
+      .card[style*="padding:2.5rem"], .card[style*="padding:3rem"] { padding: 1.5rem !important; }
+      .tcard { padding: 1.25rem !important; }
+
+      /* Teaching outcomes panel loses fixed width */
+      .bento-teaching > *:last-child { width: 100% !important; }
+
+      /* Typography */
+      h1 { font-size: 2.25rem !important; line-height: 1.1 !important; }
+      h2 { font-size: 1.35rem !important; }
+
+      /* Hide large decorative orbs on mobile */
+      .orb { display: none; }
+
+      /* Expertise & product icon boxes */
+      .skill-icon-box { width: 40px !important; height: 40px !important; }
+
+      /* Contact right column stack */
+      .contact-links-col { flex-direction: column !important; }
+
+      /* Nav - hide desktop links, keep CTA */
+      .nav-desktop { display: none !important; }
+
+      /* Footer stack */
+      footer .max-w-7xl { flex-direction: column !important; text-align: center !important; gap: 1rem !important; }
+
+      /* Stats row: 2 col on mobile */
+      .stats-bento { grid-template-columns: 1fr 1fr !important; }
+
+      /* Reduce section header padding */
+      .section-header-card { padding: 1.25rem 1.5rem !important; }
+
+      /* Profile card internals */
+      .profile-info-row { justify-content: center !important; }
+
+      /* Featured bundle padding */
+      .bundle-inner { padding: 1.75rem !important; }
+      .bundle-inner .flex { flex-direction: column !important; gap: 1.5rem !important; align-items: flex-start !important; }
+
+      /* Teaching section */
+      .teaching-card { padding: 1.75rem 1.5rem !important; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      /* Tablet: 2-col for 3-col grids */
+      .bento-3    { grid-template-columns: 1fr 1fr !important; }
+      .bento-teaching { grid-template-columns: 1fr !important; }
+      .hero-profile-card { width: 220px !important; }
+      .hero-text-card { padding: 2rem 2rem 2rem 2.5rem !important; }
+    }
   </style>
 </head>
 
@@ -263,7 +334,7 @@
 
 
 <!-- ═══ HERO ═══ -->
-<section style="padding-top:7rem; padding-bottom:4rem; position:relative; overflow:hidden; background:#08090d;">
+<section class="hero-section" style="padding-top:7rem; padding-bottom:4rem; position:relative; overflow:hidden; background:#08090d;">
   <!-- Glow orbs -->
   <div class="orb" style="width:600px;height:600px;top:-200px;right:-100px;background:rgba(0,30,60,.6);"></div>
   <div class="orb" style="width:400px;height:400px;bottom:-100px;left:-100px;background:rgba(0,15,40,.5);"></div>
@@ -274,10 +345,10 @@
   <div class="max-w-7xl mx-auto px-6" style="position:relative;z-index:1;">
 
     <!-- ── TOP HERO BENTO ── -->
-    <div class="bento" style="grid-template-columns: 1fr auto; grid-template-rows: auto; align-items:start; margin-bottom:14px;">
+    <div class="bento" style="grid-template-columns: 1fr auto; grid-template-rows: auto; align-items:start; margin-bottom:14px; align-items:stretch;">
 
       <!-- Hero text card -->
-      <div class="card card-glow slide-left" style="padding:3rem 3rem 3rem 3.5rem;">
+      <div class="card card-glow slide-left hero-text-card" style="padding:3rem 3rem 3rem 3.5rem;">
         <div class="orb" style="width:300px;height:300px;top:-100px;right:-50px;background:rgba(0,191,239,.04);filter:blur(60px);"></div>
 
         <div style="margin-bottom:1.5rem;">
@@ -309,7 +380,7 @@
       </div>
 
       <!-- Profile card -->
-      <div class="card card-glow slide-right" style="padding:2rem; width:280px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.25rem;">
+      <div class="card card-glow slide-right hero-profile-card" style="padding:2rem; width:280px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.25rem;">
         <div class="avatar-ring" style="width:140px;height:140px;">
           <div class="avatar-inner" style="width:100%;height:100%;background:#0d1220;">
             <img src="brand_assets/Photo.JPG" alt="Abdul Bareu" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
@@ -338,7 +409,7 @@
     </div>
 
     <!-- ── STATS ROW ── -->
-    <div class="bento fade-up" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
+    <div class="bento stats-bento fade-up" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
 
       <div class="card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
         <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
@@ -380,7 +451,7 @@
 <section id="about" style="padding:3rem 0; background:#08090d;">
   <div class="max-w-7xl mx-auto px-6">
 
-    <div class="bento" style="grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+    <div class="bento bento-2col" style="grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
 
       <!-- About card -->
       <div class="card card-glow slide-left" style="padding:2.5rem;">
@@ -432,7 +503,7 @@
         </div>
       </div>
 
-      <div class="bento" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
+      <div class="bento bento-3" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
 
         <div class="card card-glow fade-up s1" style="padding:1.75rem;">
           <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(13,36,82,.8),rgba(26,64,136,.8));border:1px solid rgba(0,191,239,.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
@@ -545,7 +616,7 @@
     </div>
 
     <!-- Product grid -->
-    <div class="bento" style="grid-template-columns:repeat(3,1fr);">
+    <div class="bento bento-3" style="grid-template-columns:repeat(3,1fr);">
 
       <div class="product-card fade-up s1">
         <div style="height:130px;background:linear-gradient(135deg,#0d2452,#1a4088);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
@@ -655,7 +726,7 @@
       </div>
     </div>
 
-    <div class="bento" style="grid-template-columns:1fr 380px; gap:14px;">
+    <div class="bento bento-teaching" style="grid-template-columns:1fr 380px; gap:14px;">
 
       <!-- Teaching list card -->
       <div class="card card-glow slide-left" style="padding:2.5rem;">
@@ -758,7 +829,7 @@
       </div>
     </div>
 
-    <div class="bento" style="grid-template-columns:repeat(3,1fr);">
+    <div class="bento bento-3" style="grid-template-columns:repeat(3,1fr);">
 
       <div class="tcard fade-up s1">
         <div style="margin-bottom:1rem;color:#00bfef;font-size:.95rem;letter-spacing:.2em;">★★★★★</div>
@@ -805,7 +876,7 @@
 <section id="contact" style="padding:3rem 0 5rem; background:#08090d;">
   <div class="max-w-7xl mx-auto px-6">
 
-    <div class="bento" style="grid-template-columns:1fr 1fr; gap:14px;">
+    <div class="bento bento-2col" style="grid-template-columns:1fr 1fr; gap:14px;">
 
       <!-- CTA card -->
       <div class="card card-glow fade-up" style="padding:3rem; background:linear-gradient(135deg,#040e22,#0d2452,#122e6a); border-color:rgba(0,191,239,.15); position:relative; overflow:hidden;">
