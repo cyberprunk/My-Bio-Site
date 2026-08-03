@@ -1,0 +1,421 @@
+diff --git a/index.html b/index.html
+index 731b5a9..f28b249 100644
+--- a/index.html
++++ b/index.html
+@@ -227,6 +227,50 @@
+     }
+     .clink:hover { background:rgba(255,255,255,.08); transform:translateY(-4px); border-color:rgba(0,191,239,.3); }
+ 
++    /* ── Booking modal ── */
++    .booking-overlay {
++      position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
++      background: rgba(3,4,8,.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
++      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; padding: 1.5rem;
++    }
++    .booking-overlay.open { opacity: 1; visibility: visible; }
++    .booking-modal {
++      background: #0e1017; border: 1px solid rgba(255,255,255,.08); border-radius: 22px;
++      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 2.5rem;
++      position: relative; transform: translateY(16px) scale(.98); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
++      box-shadow: 0 30px 80px rgba(0,0,0,.5);
++    }
++    .booking-overlay.open .booking-modal { transform: translateY(0) scale(1); }
++    .booking-close {
++      position: absolute; top: 1.25rem; right: 1.25rem; width: 32px; height: 32px; border-radius: 10px;
++      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.6);
++      font-size: 1.1rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
++      transition: background .2s ease, color .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1);
++    }
++    .booking-close:hover { background: rgba(255,255,255,.12); color: #fff; transform: rotate(90deg); }
++    .booking-close:focus-visible { outline: 2px solid #00bfef; outline-offset: 2px; }
++
++    .bk-field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
++    .bk-field label { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.4); }
++    .bk-field input, .bk-field select, .bk-field textarea {
++      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
++      padding: .7rem .9rem; color: #e8eaf0; font-family: 'Inter', sans-serif; font-size: .88rem;
++      color-scheme: dark; transition: border-color .2s ease, background .2s ease; width: 100%;
++    }
++    .bk-field input:focus, .bk-field select:focus, .bk-field textarea:focus {
++      outline: none; border-color: rgba(0,191,239,.45); background: rgba(255,255,255,.06);
++    }
++    .bk-field textarea { resize: vertical; min-height: 70px; font-family: 'Inter', sans-serif; }
++    .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
++    .booking-tz-hint { font-size: .72rem; color: rgba(255,255,255,.35); margin: -.4rem 0 1rem; }
++
++    /* ── Coming soon chip ── */
++    .chip-soon {
++      display: inline-flex; align-items: center; flex-shrink:0; font-size: .6rem; font-weight: 700; letter-spacing: .08em;
++      text-transform: uppercase; padding: .22rem .6rem; border-radius: 100px;
++      background: rgba(255,255,255,.06); color: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.1);
++    }
++
+     /* ── Scrollbar ── */
+     ::-webkit-scrollbar { width: 4px; }
+     ::-webkit-scrollbar-track { background: #08090d; }
+@@ -298,6 +342,10 @@
+ 
+       /* Teaching section */
+       .teaching-card { padding: 1.75rem 1.5rem !important; }
++
++      /* Booking modal */
++      .booking-modal { padding: 1.75rem !important; }
++      .bk-row { grid-template-columns: 1fr !important; }
+     }
+ 
+     @media (min-width: 768px) and (max-width: 1023px) {
+@@ -319,16 +367,18 @@
+       <img src="brand_assets/brand_logo.png" alt="AbdulBareu Cyber Security" style="height:34px; width:auto; opacity:.9;" />
+     </a>
+     <div class="hidden md:flex items-center gap-1">
+-      <a href="#about"     class="nav-link">About</a>
+-      <a href="#expertise" class="nav-link">Expertise</a>
+-      <a href="#products"  class="nav-link">Products</a>
+-      <a href="#teaching"  class="nav-link">Teaching</a>
+-      <a href="#contact"   class="nav-link">Contact</a>
++      <a href="#about"        class="nav-link">About</a>
++      <a href="#expertise"    class="nav-link">Expertise</a>
++      <a href="#products"     class="nav-link">Products</a>
++      <a href="#case-studies" class="nav-link">Case Studies</a>
++      <a href="#teaching"     class="nav-link">Teaching</a>
++      <a href="#blog"         class="nav-link">Blog</a>
++      <a href="#contact"      class="nav-link">Contact</a>
+     </div>
+-    <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="btn-primary" style="padding:.5rem 1.2rem; font-size:.82rem;">
++    <button type="button" onclick="openBookingModal()" class="btn-primary" style="padding:.5rem 1.2rem; font-size:.82rem;">
+       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+       Book a Session
+-    </a>
++    </button>
+   </div>
+ </nav>
+ 
+@@ -372,10 +422,10 @@
+             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+             View My Products
+           </a>
+-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="btn-ghost">
++          <button type="button" onclick="openBookingModal()" class="btn-ghost">
+             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+             Schedule Appointment
+-          </a>
++          </button>
+         </div>
+       </div>
+ 
+@@ -715,6 +765,32 @@
+ </section>
+ 
+ 
++<!-- ═══ CASE STUDIES ═══ -->
++<section id="case-studies" style="padding:3rem 0; background:#08090d;">
++  <div class="max-w-7xl mx-auto px-6">
++
++    <div style="margin-bottom:14px;" class="fade-up">
++      <div class="card" style="padding:1.75rem 2.5rem; display:flex; align-items:center; justify-content:space-between;">
++        <div>
++          <span class="label" style="margin-bottom:.375rem;">Case Studies</span>
++          <h2 style="font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:-0.03em;">How I Think Through an Engagement</h2>
++        </div>
++        <p style="font-size:.85rem;color:rgba(255,255,255,.4);max-width:340px;line-height:1.65;text-align:right;">Challenge → Analysis → Design → Implementation → Outcome → Lessons Learned.</p>
++      </div>
++    </div>
++
++    <div class="card fade-up" style="padding:3.5rem 2.5rem; text-align:center; border-style:dashed; border-color:rgba(0,191,239,.2);">
++      <div style="width:52px;height:52px;border-radius:14px;background:rgba(0,191,239,.08);border:1px solid rgba(0,191,239,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
++        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00bfef" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
++      </div>
++      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.5rem;">Case Studies Coming Soon</h3>
++      <p style="font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.4);max-width:460px;margin:0 auto;">Detailed engagement breakdowns are in progress — the real challenge behind each project, the analysis and design decisions, and what the outcome looked like in practice.</p>
++    </div>
++
++  </div>
++</section>
++
++
+ <!-- ═══ TEACHING ═══ -->
+ <section id="teaching" style="padding:3rem 0; background:#08090d;">
+   <div class="max-w-7xl mx-auto px-6">
+@@ -818,6 +894,93 @@
+ </section>
+ 
+ 
++<!-- ═══ BLOG ═══ -->
++<section id="blog" style="padding:3rem 0; background:#08090d;">
++  <div class="max-w-7xl mx-auto px-6">
++
++    <div style="margin-bottom:14px;" class="fade-up">
++      <div class="card" style="padding:1.75rem 2.5rem; display:flex; align-items:center; justify-content:space-between;">
++        <div>
++          <span class="label" style="margin-bottom:.375rem;">Blog &amp; Insights</span>
++          <h2 style="font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:-0.03em;">Field Notes From the Front Lines</h2>
++        </div>
++        <p style="font-size:.85rem;color:rgba(255,255,255,.4);max-width:340px;line-height:1.65;text-align:right;">Practical writing on the tools and techniques I use day to day.</p>
++      </div>
++    </div>
++
++    <div class="bento bento-3" style="grid-template-columns:repeat(3,1fr);">
++
++      <div class="product-card fade-up s1">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Active Directory</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">Locking Down Active Directory: The Attack Paths Nobody's Watching</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">A practitioner's walkthrough of the AD misconfigurations attackers exploit most — and how to find them before they do.</p>
++        </div>
++      </div>
++
++      <div class="product-card fade-up s2">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Microsoft Defender</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">Getting the Most Out of Microsoft Defender for Endpoint</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">Beyond the default policies — tuning Defender's detection and response features for real-world coverage.</p>
++        </div>
++      </div>
++
++      <div class="product-card fade-up s3">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Power BI</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">Turning Security Logs Into Power BI Dashboards Leadership Actually Reads</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">How to build reporting that turns raw SOC data into decisions executives can act on.</p>
++        </div>
++      </div>
++
++      <div class="product-card fade-up s4">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Incident Response</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">The First 60 Minutes of an Incident: A Practitioner's Checklist</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">What to do — and not do — in the critical window right after detection, before things get worse.</p>
++        </div>
++      </div>
++
++      <div class="product-card fade-up s5">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Windows Hardening</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">Windows Hardening Beyond the Checklist: What CIS Benchmarks Miss</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">CIS benchmarks are a starting point, not a finish line — here's what still gets missed in practice.</p>
++        </div>
++      </div>
++
++      <div class="product-card fade-up s6">
++        <div style="padding:1.5rem 1.5rem 1.25rem;">
++          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;">
++            <span class="chip" style="font-size:.6rem;padding:.22rem .65rem;">Digital Transformation</span>
++            <span class="chip-soon">Coming Soon</span>
++          </div>
++          <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.4;">Securing Digital Transformation Without Slowing the Business Down</h3>
++          <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);">Balancing security requirements against the pace modern organizations need to move at.</p>
++        </div>
++      </div>
++
++    </div>
++  </div>
++</section>
++
++
+ <!-- ═══ TESTIMONIALS ═══ -->
+ <section style="padding:3rem 0; background:#08090d;">
+   <div class="max-w-7xl mx-auto px-6">
+@@ -889,10 +1052,10 @@
+         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.75rem;max-width:340px;">
+           <div style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.375rem;">Schedule an Appointment</div>
+           <div style="font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">30 minutes. No commitment. Let's see if we're a good fit.</div>
+-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center;">
++          <button type="button" onclick="openBookingModal()" class="btn-primary" style="width:100%;justify-content:center;">
+             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+-            Schedule Now on Topmate
+-          </a>
++            Schedule Now
++          </button>
+         </div>
+       </div>
+ 
+@@ -941,15 +1104,94 @@
+ </section>
+ 
+ 
++<!-- ═══ BOOKING MODAL ═══ -->
++<div id="booking-overlay" class="booking-overlay" onclick="if(event.target===this) closeBookingModal()">
++  <div class="booking-modal">
++    <button type="button" class="booking-close" onclick="closeBookingModal()" aria-label="Close">&times;</button>
++
++    <div id="booking-form-view">
++      <span class="label" style="margin-bottom:.5rem;">Schedule an Appointment</span>
++      <h3 style="font-size:1.4rem;font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:.5rem;">Book a Time With Me</h3>
++      <p style="font-size:.85rem;line-height:1.6;color:rgba(255,255,255,.45);margin-bottom:1.5rem;">Share what you need and a time that works for you — I'll confirm by email and add it to my calendar once accepted.</p>
++
++      <form id="booking-form">
++        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
++        <input type="hidden" name="subject" value="New Booking Request — AbdulBareu Cyber Security" />
++        <input type="hidden" name="from_name" value="Booking Form" />
++        <input type="hidden" name="calendar_link" value="" />
++
++        <div class="bk-field">
++          <label for="bk-name">Full Name</label>
++          <input id="bk-name" name="name" type="text" required />
++        </div>
++
++        <div class="bk-field">
++          <label for="bk-email">Email</label>
++          <input id="bk-email" name="email" type="email" required />
++        </div>
++
++        <div class="bk-field">
++          <label for="bk-topic">What do you need?</label>
++          <select id="bk-topic" name="topic" required>
++            <option value="">Select a topic…</option>
++            <option>Cybersecurity Discovery Call</option>
++            <option>SOC Investigation &amp; Deep Dive</option>
++            <option>Career Guidance &amp; Mentorship</option>
++            <option>Priority Cybersecurity Support</option>
++            <option>Security Assessment / Consulting</option>
++            <option>Other</option>
++          </select>
++        </div>
++
++        <div class="bk-row">
++          <div class="bk-field">
++            <label for="bk-date">Preferred Date</label>
++            <input id="bk-date" name="date" type="date" required />
++          </div>
++          <div class="bk-field">
++            <label for="bk-time">Preferred Time</label>
++            <input id="bk-time" name="time" type="time" required />
++          </div>
++        </div>
++        <div class="booking-tz-hint" id="bk-tz-hint">Times shown in your local timezone.</div>
++
++        <div class="bk-field">
++          <label for="bk-message">Notes (optional)</label>
++          <textarea id="bk-message" name="message" placeholder="Anything I should know ahead of time?"></textarea>
++        </div>
++
++        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
++          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
++          <span class="bk-submit-label">Send Booking Request</span>
++        </button>
++
++        <div id="booking-error" style="display:none;margin-top:.875rem;font-size:.8rem;color:#ff8080;text-align:center;">Something went wrong — please try again or email <a href="mailto:hello@abdulbareu.com" style="color:#ff8080;">hello@abdulbareu.com</a> directly.</div>
++      </form>
++    </div>
++
++    <div id="booking-success-view" style="display:none;text-align:center;padding:1rem 0;">
++      <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,191,239,.12);border:1px solid rgba(0,191,239,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
++        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00bfef" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
++      </div>
++      <h3 style="font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.5rem;">Request Sent</h3>
++      <p style="font-size:.85rem;line-height:1.65;color:rgba(255,255,255,.45);margin-bottom:1.5rem;">I'll review your preferred time and confirm by email within 24 hours.</p>
++      <button type="button" class="btn-ghost" onclick="closeBookingModal()">Close</button>
++    </div>
++
++  </div>
++</div>
++
++
+ <!-- ═══ FOOTER ═══ -->
+ <footer style="background:#050609; padding:2.5rem 0; border-top:1px solid rgba(255,255,255,.05);">
+   <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+     <img src="brand_assets/brand_logo.png" alt="AbdulBareu Cyber Security" style="height:32px;width:auto;opacity:.7;" />
+     <div style="font-size:.75rem;color:rgba(255,255,255,.22);text-align:center;">© 2026 AbdulBareu Cyber Security. All rights reserved.</div>
+     <div class="flex gap-4">
+-      <a href="#about"     style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">About</a>
+-      <a href="#products"  style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">Products</a>
+-      <a href="#contact"   style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">Contact</a>
++      <a href="#about"        style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">About</a>
++      <a href="#products"     style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">Products</a>
++      <a href="#blog"         style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">Blog</a>
++      <a href="#contact"      style="font-size:.75rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s ease;" onmouseenter="this.style.color='rgba(255,255,255,.7)';" onmouseleave="this.style.color='rgba(255,255,255,.32)';">Contact</a>
+     </div>
+   </div>
+ </footer>
+@@ -1021,6 +1263,76 @@
+       setTimeout(() => el.classList.add('visible'), i * 150 + 200);
+     }
+   });
++
++  // ── Booking modal ──
++  const bookingOverlay = document.getElementById('booking-overlay');
++  const bookingForm = document.getElementById('booking-form');
++  const bookingFormView = document.getElementById('booking-form-view');
++  const bookingSuccessView = document.getElementById('booking-success-view');
++  const bookingErrorEl = document.getElementById('booking-error');
++
++  function openBookingModal(topic) {
++    bookingOverlay.classList.add('open');
++    document.body.style.overflow = 'hidden';
++    if (topic) document.getElementById('bk-topic').value = topic;
++    document.getElementById('bk-date').min = new Date().toISOString().split('T')[0];
++    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
++    document.getElementById('bk-tz-hint').textContent = `Times shown in your local timezone (${tz}).`;
++  }
++  function closeBookingModal() {
++    bookingOverlay.classList.remove('open');
++    document.body.style.overflow = '';
++    setTimeout(() => {
++      bookingSuccessView.style.display = 'none';
++      bookingFormView.style.display = 'block';
++    }, 300);
++  }
++  window.openBookingModal = openBookingModal;
++  window.closeBookingModal = closeBookingModal;
++
++  document.addEventListener('keydown', e => {
++    if (e.key === 'Escape' && bookingOverlay.classList.contains('open')) closeBookingModal();
++  });
++
++  bookingForm.addEventListener('submit', async function (e) {
++    e.preventDefault();
++    const submitBtn = bookingForm.querySelector('button[type="submit"]');
++    const label = submitBtn.querySelector('.bk-submit-label');
++    submitBtn.disabled = true;
++    const prevLabel = label.textContent;
++    label.textContent = 'Sending…';
++    bookingErrorEl.style.display = 'none';
++
++    // Build a one-click "Add to Calendar" link from the requested date/time so accepting the
++    // booking is a single click, with the time still adjustable before saving.
++    const date = bookingForm.date.value;
++    const time = bookingForm.time.value || '09:00';
++    const start = new Date(`${date}T${time}:00`);
++    const end = new Date(start.getTime() + 30 * 60000);
++    const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
++    const title = `${bookingForm.topic.value} — ${bookingForm.name.value}`;
++    const details = `Booking request from ${bookingForm.name.value} (${bookingForm.email.value}).\n\nNotes: ${bookingForm.message.value || 'None'}`;
++    const calLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(details)}`;
++    bookingForm.calendar_link.value = calLink;
++
++    try {
++      const res = await fetch('https://api.web3forms.com/submit', {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
++        body: JSON.stringify(Object.fromEntries(new FormData(bookingForm)))
++      });
++      const data = await res.json();
++      if (!data.success) throw new Error(data.message || 'Submission failed');
++      bookingFormView.style.display = 'none';
++      bookingSuccessView.style.display = 'block';
++      bookingForm.reset();
++    } catch (err) {
++      bookingErrorEl.style.display = 'block';
++    } finally {
++      submitBtn.disabled = false;
++      label.textContent = prevLabel;
++    }
++  });
+ </script>
+ 
+ </body>
