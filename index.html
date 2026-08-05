@@ -194,7 +194,7 @@
     }
     .product-card:hover { transform: translateY(-6px); border-color: rgba(0,191,239,.25); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
 
-    /* ── Topmate arrow link ── */
+    /* ── Booking arrow link ── */
     .tm-link {
       font-family:'Space Grotesk',sans-serif; font-size:.85rem; font-weight:600;
       color:#00bfef; text-decoration:none;
@@ -202,6 +202,7 @@
       transition: gap .2s ease;
     }
     .tm-link:hover { gap:.65rem; }
+    button.tm-link { background:none; border:none; padding:0; cursor:pointer; }
 
     /* ── Testimonial card ── */
     .tcard {
@@ -325,7 +326,7 @@
       .nav-desktop { display: none !important; }
 
       /* Footer stack */
-      footer .max-w-7xl { flex-direction: column !important; text-align: center !important; gap: 1rem !important; }
+      footer .max-w-\[1600px\] { flex-direction: column !important; text-align: center !important; gap: 1rem !important; }
 
       /* Stats row: 2 col on mobile */
       .stats-bento { grid-template-columns: 1fr 1fr !important; }
@@ -362,7 +363,7 @@
 
 <!-- ═══ NAV ═══ -->
 <nav id="main-nav">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+  <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between">
     <a href="#" style="text-decoration:none; display:flex; align-items:center;">
       <img src="brand_assets/brand_logo.png" alt="AbdulBareu Cyber Security" style="height:34px; width:auto; opacity:.9;" />
     </a>
@@ -392,7 +393,7 @@
   <!-- Particles -->
   <div id="particles" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
 
-  <div class="max-w-7xl mx-auto px-6" style="position:relative;z-index:1;">
+  <div class="max-w-[1600px] mx-auto px-6" style="position:relative;z-index:1;">
 
     <!-- ── TOP HERO BENTO ── -->
     <div class="bento" style="grid-template-columns: 1fr auto; grid-template-rows: auto; align-items:start; margin-bottom:14px; align-items:stretch;">
@@ -413,7 +414,7 @@
           <span id="typed-text" style="background:linear-gradient(90deg,#00bfef,#7dd3f5,#00bfef);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 3s ease infinite;"></span><span class="typing-cursor"></span>
         </h1>
 
-        <p style="font-size:1.05rem; line-height:1.8; color:rgba(255,255,255,.5); max-width:500px; margin-bottom:2rem;">
+        <p style="font-size:1.05rem; line-height:1.8; color:rgba(255,255,255,.5); max-width:700px; margin-bottom:2rem;">
           Protecting organizations and empowering individuals through cutting-edge cybersecurity solutions, hands-on training and battle-tested security products.
         </p>
 
@@ -499,7 +500,7 @@
 
 <!-- ═══ ABOUT + EXPERTISE ═══ -->
 <section id="about" style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div class="bento bento-2col" style="grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
 
@@ -507,7 +508,7 @@
       <div class="card card-glow slide-left" style="padding:2.5rem;">
         <span class="label" style="margin-bottom:.875rem;">About Me</span>
         <h2 style="font-size:1.625rem;font-weight:700;letter-spacing:-0.03em;color:#fff;line-height:1.2;margin-bottom:1.25rem;">
-          Securing Digital Assets,<br/>Building Cyber Resilience and Digital Trust
+          Securing Digital Assets,<br/>Building Cyber Resilience and Digital Trust.
         </h2>
         <div style="font-size:.9rem;line-height:1.8;color:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:.875rem;">
           <p>I'm <strong style="color:rgba(255,255,255,.85);">Mudathir AbdulBareu</strong>, a cybersecurity professional with over 8 years of experience defending organizations against evolving digital threats. My work spans around Security Operations, Penetration testing, Identity and Access Management, Networking, Software and Web development, General IT Support Services, Enterprise Security architecture and the development of purpose-built security tools.</p>
@@ -623,7 +624,7 @@
 
 <!-- ═══ PRODUCTS ═══ -->
 <section id="products" style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div style="margin-bottom:14px;" class="fade-up">
       <div class="card" style="padding:1.75rem 2.5rem; display:flex; align-items:center; justify-content:space-between;">
@@ -660,7 +661,7 @@
             <span class="chip">Priority Support</span>
             <span class="chip">Accelerator</span>
           </div>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="btn-primary">Book Now on Topmate →</a>
+          <button type="button" onclick="openBookingModal('Cybersecurity Mastery Package (Bundle)')" class="btn-primary">Book Now →</button>
         </div>
       </div>
     </div>
@@ -680,7 +681,7 @@
           </div>
           <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Cybersecurity Discovery Call</h3>
           <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);margin-bottom:1rem;">Quick call to understand your goals and recommend the right support.</p>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="tm-link">Book on Topmate →</a>
+          <button type="button" onclick="openBookingModal('Cybersecurity Discovery Call')" class="tm-link">Book This Session →</button>
         </div>
       </div>
 
@@ -696,7 +697,7 @@
           </div>
           <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">SOC Investigation &amp; Deep Dive</h3>
           <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);margin-bottom:1rem;">Hands-on review of security alerts, incidents and tools with a practitioner's eye.</p>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="tm-link">Book on Topmate →</a>
+          <button type="button" onclick="openBookingModal('SOC Investigation & Deep Dive')" class="tm-link">Book This Session →</button>
         </div>
       </div>
 
@@ -712,7 +713,7 @@
           </div>
           <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Career Guidance &amp; Mentorship</h3>
           <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);margin-bottom:1rem;">Personalized guidance for your cybersecurity career goals and certifications.</p>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="tm-link">Book on Topmate →</a>
+          <button type="button" onclick="openBookingModal('Career Guidance & Mentorship')" class="tm-link">Book This Session →</button>
         </div>
       </div>
 
@@ -731,7 +732,7 @@
           </div>
           <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Priority Cybersecurity Support</h3>
           <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);margin-bottom:1rem;">Priority access for quick, direct cybersecurity guidance when you need it most.</p>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="tm-link">Book on Topmate →</a>
+          <button type="button" onclick="openBookingModal('Priority Cybersecurity Support')" class="tm-link">Book This Session →</button>
         </div>
       </div>
 
@@ -747,7 +748,7 @@
           </div>
           <h3 style="font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Cybersecurity Career Accelerator</h3>
           <p style="font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.4);margin-bottom:1rem;">Full mentorship package to fast-track your cybersecurity career growth end-to-end.</p>
-          <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="tm-link">Book on Topmate →</a>
+          <button type="button" onclick="openBookingModal('Cybersecurity Career Accelerator')" class="tm-link">Book This Session →</button>
         </div>
       </div>
 
@@ -755,9 +756,9 @@
         <div style="width:48px;height:48px;border-radius:14px;background:rgba(0,191,239,.08);border:1px solid rgba(0,191,239,.15);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00bfef" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         </div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">More on Topmate</div>
-        <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:1.25rem;">View all offerings, availability and book directly.</p>
-        <a href="https://topmate.io/mudathir_abdulbareu" target="_blank" rel="noopener" class="btn-primary" style="font-size:.82rem;padding:.55rem 1.1rem;">Visit Topmate →</a>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Need Something Custom?</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:1.25rem;">Not sure which option fits? Let's talk it through and find the right fit.</p>
+        <button type="button" onclick="openBookingModal()" class="btn-primary" style="font-size:.82rem;padding:.55rem 1.1rem;">Schedule a Call →</button>
       </div>
 
     </div>
@@ -767,7 +768,7 @@
 
 <!-- ═══ CASE STUDIES ═══ -->
 <section id="case-studies" style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div style="margin-bottom:14px;" class="fade-up">
       <div class="card" style="padding:1.75rem 2.5rem; display:flex; align-items:center; justify-content:space-between;">
@@ -793,7 +794,7 @@
 
 <!-- ═══ TEACHING ═══ -->
 <section id="teaching" style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div style="margin-bottom:14px;" class="fade-up">
       <div class="card" style="padding:1.75rem 2.5rem;">
@@ -896,7 +897,7 @@
 
 <!-- ═══ BLOG ═══ -->
 <section id="blog" style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div style="margin-bottom:14px;" class="fade-up">
       <div class="card" style="padding:1.75rem 2.5rem; display:flex; align-items:center; justify-content:space-between;">
@@ -983,7 +984,7 @@
 
 <!-- ═══ TESTIMONIALS ═══ -->
 <section style="padding:3rem 0; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div style="margin-bottom:14px;" class="fade-up">
       <div class="card" style="padding:1.75rem 2.5rem;">
@@ -1037,7 +1038,7 @@
 
 <!-- ═══ CONTACT ═══ -->
 <section id="contact" style="padding:3rem 0 5rem; background:#08090d;">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-[1600px] mx-auto px-6">
 
     <div class="bento bento-2col" style="grid-template-columns:1fr 1fr; gap:14px;">
 
@@ -1138,6 +1139,8 @@
             <option>SOC Investigation &amp; Deep Dive</option>
             <option>Career Guidance &amp; Mentorship</option>
             <option>Priority Cybersecurity Support</option>
+            <option>Cybersecurity Career Accelerator</option>
+            <option>Cybersecurity Mastery Package (Bundle)</option>
             <option>Security Assessment / Consulting</option>
             <option>Other</option>
           </select>
@@ -1184,7 +1187,7 @@
 
 <!-- ═══ FOOTER ═══ -->
 <footer style="background:#050609; padding:2.5rem 0; border-top:1px solid rgba(255,255,255,.05);">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+  <div class="max-w-[1600px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
     <img src="brand_assets/brand_logo.png" alt="AbdulBareu Cyber Security" style="height:32px;width:auto;opacity:.7;" />
     <div style="font-size:.75rem;color:rgba(255,255,255,.22);text-align:center;">© 2026 AbdulBareu Cyber Security. All rights reserved.</div>
     <div class="flex gap-4">
