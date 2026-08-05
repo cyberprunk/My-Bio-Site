@@ -330,6 +330,9 @@
 
       /* Stats row: 2 col on mobile */
       .stats-bento { grid-template-columns: 1fr 1fr !important; }
+      .stat-card { padding: 1rem 1.1rem !important; gap: .6rem !important; }
+      .stat-num { font-size: 1.65rem !important; }
+      .stat-label { flex: 1; overflow-wrap: break-word; }
 
       /* Reduce section header padding */
       .section-header-card { padding: 1.25rem 1.5rem !important; }
@@ -462,31 +465,31 @@
     <!-- ── STATS ROW ── -->
     <div class="bento stats-bento fade-up" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
 
-      <div class="card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
+      <div class="card stat-card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
+        <div class="stat-num" style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
           <span class="counter" data-target="8">0</span>+
         </div>
-        <div>
+        <div class="stat-label" style="min-width:0;">
           <div style="font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;">Years</div>
           <div style="font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.75);">Experience</div>
         </div>
       </div>
 
-      <div class="card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
+      <div class="card stat-card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
+        <div class="stat-num" style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
           <span class="counter" data-target="50">0</span>+
         </div>
-        <div>
+        <div class="stat-label" style="min-width:0;">
           <div style="font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;">Clients</div>
           <div style="font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.75);">Secured</div>
         </div>
       </div>
 
-      <div class="card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
+      <div class="card stat-card" style="padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem;">
+        <div class="stat-num" style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#00bfef;letter-spacing:-0.05em;line-height:1;">
           <span class="counter" data-target="200">0</span>+
         </div>
-        <div>
+        <div class="stat-label" style="min-width:0;">
           <div style="font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;">Students</div>
           <div style="font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.75);">Trained</div>
         </div>
